@@ -1,0 +1,51 @@
+**************** IAM (Identity and Access Management) **************************
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+# IAM Policy allowing s3:GetObject with condition
+resource "aws_iam_policy" "spark_etl_s3_policy" {
+  name        = "spark-etl-s3-getobject"
+  description = "Allow spark-etl-job to get objects from retail-data-bucket"
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect   = "Allow",
+        Action   = "s3:GetObject",
+        Resource = "arn:aws:s3:::retail-data-bucket/*",
+        Condition = {
+          StringEquals = {
+            "aws:username" = "spark-etl-job"
+          }
+        }
+      }
+    ]
+  })
+}
+
+# Example IAM Role for Glue or Spark job
+resource "aws_iam_role" "spark_etl_role" {
+  name = "spark-etl-job-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Effect = "Allow",
+        Principal = {
+          Service = "glue.amazonaws.com"
+        },
+        Action = "sts:AssumeRole"
+      }
+    ]
+  })
+}
+
+# Attach the policy to the role
+resource "aws_iam_role_policy_attachment" "spark_etl_attach" {
+  role       = aws_iam_role.spark_etl_role.name
+  policy_arn = aws_iam_policy.spark_etl_s3_policy.arn
+}

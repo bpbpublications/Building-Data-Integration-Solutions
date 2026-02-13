@@ -1,0 +1,10 @@
+************ Sample JSON structure Retry **************
+
+"Retry": [
+{
+ "ErrorEquals": ["States.Timeout"],
+ "IntervalSeconds": 5,
+ "MaxAttempts": 3,
+ "BackoffRate": 2.0
+ }
+]

@@ -1,0 +1,10 @@
+*********Sample JSON payload***********
+
+{
+"device id": "sensor-4732",
+"timestamp": "2025-07-28T14:07:45Z",
+"sensor type": "temperature",
+"reading value": 81.2,
+"unit": "Celsius",
+"factory zone": "Zone-B2"
+}

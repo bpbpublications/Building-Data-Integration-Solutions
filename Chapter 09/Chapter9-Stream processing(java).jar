@@ -1,0 +1,7 @@
+************* Sample Java code Stream processing**************** 
+stream
+.filter(event -> event.getSensorType().equals("temperature"))
+.map(event -> normalize(event))
+.key By(Sensor Event::getDeviceId)
+.time Window(Time. Minutes(1))
+.aggregate(new TemperatureStatsAggregator())

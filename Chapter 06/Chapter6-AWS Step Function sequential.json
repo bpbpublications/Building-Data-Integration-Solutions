@@ -1,0 +1,8 @@
+************ Sample JSON structure AWS Step Function sequential execution **************
+
+"StartAt": "ExtractData",
+"States": {
+"ExtractData": { "Type": "Task", ... },
+"TransformData": { "Type": "Task", ... },
+"LoadData": { "Type": "Task", ... }
+}

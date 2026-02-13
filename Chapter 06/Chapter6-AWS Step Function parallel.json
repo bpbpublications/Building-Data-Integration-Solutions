@@ -1,0 +1,9 @@
+************ Sample JSON structure AWS Step Function parallel execution **************
+
+"StartAt": "ParallelProcessing",
+"States": {
+"ParallelProcessing": {
+"Type": "Parallel",
+"Branches": [ ... ]
+  }
+}

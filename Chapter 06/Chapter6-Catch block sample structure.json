@@ -1,0 +1,8 @@
+************ Sample JSON structure catch block **************
+
+"Catch": [
+ {
+ "ErrorEquals": ["States.ALL"],
+ "Next": "NotifyFailure"
+}
+]

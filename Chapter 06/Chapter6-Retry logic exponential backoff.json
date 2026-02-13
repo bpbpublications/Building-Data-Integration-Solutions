@@ -1,0 +1,9 @@
+************ Sample JSON Retry Exponential backoff **************
+
+Retry": [
+{
+"ErrorEquals": ["States.Timeout"],
+] "IntervalSeconds": 5,
+ "MaxAttempts": 4,
+ "BackoffRate": 2.0
+ }
